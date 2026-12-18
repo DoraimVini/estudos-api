@@ -6,7 +6,7 @@ A página desta pasta parece normal para quem enxerga e usa mouse. Para quem usa
 
 ## Os problemas
 
-1. **O gráfico** não tem texto alternativo. Quem não vê a imagem perde a informação dela.
+1. **O gráfico** não tem texto alternativo. Quem não vê a imagem perde a informação dela. Ele mostra as horas de estudo de cada dia: segunda 2, terça 1, quarta 0, quinta 3 e sexta 3. O parágrafo ao lado só dá o total, então o detalhe por dia existe apenas na imagem.
 2. **O divisor** é só enfeite, mas também está sem `alt`: o leitor de tela vai ler o nome do arquivo.
 3. **O link da engrenagem** não tem nome: o leitor de tela diz só "link".
 4. **"Clique aqui"** não diz para onde o link leva (quem navega pela lista de links ouve "clique aqui" fora de contexto).
@@ -16,9 +16,19 @@ A página desta pasta parece normal para quem enxerga e usa mouse. Para quem usa
 
 ## O que fazer
 
-Corrija os 7 no `solucao.html` desta pasta. Para conferir de verdade, abra o arquivo no navegador e:
-- navegue **só com o Tab** (e Enter no botão): dá para chegar em tudo e ver onde o foco está?
-- no Chrome, rode o **Lighthouse** (DevTools → Lighthouse → Accessibility). As imagens não existem no disco, então vão aparecer quebradas; o que importa aqui é o HTML delas.
+Corrija os 7 no `solucao.html` desta pasta. Para conferir de verdade, abra o arquivo no navegador (dois cliques) e navegue **só com o Tab**: dá para chegar em tudo e ver onde o foco está? No botão Buscar, Enter tem que mostrar o aviso da busca.
+
+### Lighthouse
+
+O Lighthouse não audita arquivos abertos com dois cliques (endereço `file://`): ele só aceita páginas servidas por HTTP. Na raiz do projeto, suba um servidor só para esta pasta:
+
+```powershell
+npx.cmd --yes http-server exercicios/html/03-acessibilidade -p 8081 -c-1
+```
+
+Abra `http://localhost:8081/solucao.html` no Chrome e rode **DevTools → Lighthouse → Accessibility**. O `-c-1` desliga o cache, para cada recarga mostrar a versão que você salvou; Ctrl+C para o servidor. As imagens não existem no disco, então aparecem quebradas: o que importa aqui é o HTML delas.
+
+Rode o Lighthouse **antes** de corrigir. Na página original, ele acusa só 3 dos 7 problemas: as imagens sem `alt` (o gráfico e o divisor) e o link da engrenagem sem nome. Os outros 4 passam: o "clique aqui", a `div` que faz papel de botão, o foco escondido e o `placeholder` no lugar do rótulo (o Lighthouse aceita o `placeholder` como nome do campo, mas ele some quando você digita). Ferramenta automática encontra uma parte dos problemas; o resto se encontra usando a página com o teclado e lendo o HTML.
 
 ## Rodar
 
@@ -35,4 +45,4 @@ npm run exercicio html/03
 - `aria-label` também daria nome a algumas coisas, mas a regra é: ARIA só quando o HTML não basta. Aqui ele basta.
 
 ## Pronto quando
-Os testes passam e você consegue usar a página inteira sem mouse. Bônus: rode o Lighthouse e veja se ele ainda aponta alguma coisa (os testes não cobrem tudo o que ele mede, como contraste).
+Os testes passam, você consegue usar a página inteira sem mouse e o Lighthouse dá 100 em Accessibility. Se ele ainda apontar algo, leia: os testes não cobrem tudo o que ele mede (contraste, por exemplo).

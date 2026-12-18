@@ -19,7 +19,7 @@
 
   <main>
     <img src="grafico-horas.png" width="600" height="300">
-    <p>Você estudou 9 horas nesta semana, 2 a mais que na anterior.</p>
+    <p>Você estudou 9 horas nesta semana. O gráfico mostra como elas se dividiram entre os dias.</p>
 
     <img src="divisor.svg" class="divisor">
 
@@ -28,5 +28,12 @@
     <input id="busca" type="search" placeholder="Buscar tópico">
     <div class="botao" onclick="buscar()">Buscar</div>
   </main>
+
+  <script>
+    // A busca de mentira: só mostra o que foi digitado. Serve para você ver se o botão funciona com o teclado.
+    function buscar() {
+      alert(`Buscando: ${document.querySelector("#busca").value}`);
+    }
+  </script>
 </body>
 </html>

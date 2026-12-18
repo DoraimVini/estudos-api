@@ -10,6 +10,19 @@ function aceita(pattern, valor) {
   return new RegExp(`^(?:${pattern})$`, "v").test(valor);
 }
 
+/** Erro de sintaxe do pattern com a flag v, ou null. O navegador ignora um pattern inválido sem avisar na tela. */
+function erroDoPattern(pattern) {
+  try {
+    new RegExp(`^(?:${pattern})$`, "v");
+    return null;
+  } catch (erro) {
+    return erro.message;
+  }
+}
+
+/** Tokens do autocomplete, em minúsculas: "shipping postal-code" -> ["shipping", "postal-code"]. */
+const tokensDoAutocomplete = (elemento) => (elemento?.getAttribute("autocomplete") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+
 describe("html/02 · formulário acessível com validação nativa", () => {
   it("todo campo tem um <label> ligado a ele (placeholder não serve)", () => {
     const campos = pagina.querySelectorAll("form input").filter((i) => !["hidden", "submit"].includes(i.getAttribute("type")));
@@ -28,16 +41,19 @@ describe("html/02 · formulário acessível com validação nativa", () => {
     expect(tem(campo("email"), "required")).toBe(true);
   });
 
-  it("telefone usa o tipo certo (no celular, abre o teclado numérico)", () => {
+  it("telefone usa o tipo certo (no celular, abre o teclado de telefone)", () => {
     expect(campo("telefone")?.getAttribute("type")).toBe("tel");
   });
 
   it("CEP é obrigatório e o pattern aceita só 5 dígitos, hífen opcional e 3 dígitos", () => {
     const cep = campo("cep");
     expect(tem(cep, "required"), "CEP obrigatório").toBe(true);
+    const tipo = cep?.getAttribute("type") ?? "text";
+    expect(tipo, 'o pattern só vale em campos de texto: com type="number" o navegador o ignora (e o CEP perde o zero da frente)').toBe("text");
     const pattern = cep?.getAttribute("pattern");
     expect(pattern, "CEP sem pattern").toBeTruthy();
-    for (const valido of ["20000-000", "20000000"]) expect(aceita(pattern, valido), `deveria aceitar ${valido}`).toBe(true);
+    expect(erroDoPattern(pattern), "pattern inválido com a flag v: o navegador ignoraria o pattern sem avisar na tela (veja as dicas)").toBe(null);
+    for (const valido of ["20000-000", "20000000", "01310-100"]) expect(aceita(pattern, valido), `deveria aceitar ${valido}`).toBe(true);
     for (const invalido of ["2000-000", "20000-0000", "abcde-fgh", "20000 000", ""]) {
       expect(aceita(pattern, invalido), `não deveria aceitar "${invalido}"`).toBe(false);
     }
@@ -53,6 +69,14 @@ describe("html/02 · formulário acessível com validação nativa", () => {
       expect(texto(fieldset.querySelector("legend")), "a <legend> do grupo").toMatch(/nível/i);
     }
     expect(radios.some((r) => tem(r, "required")), "nenhum radio do grupo é required").toBe(true);
+  });
+
+  it("nome, e-mail, telefone e CEP dizem o que são no autocomplete (WCAG 1.3.5)", () => {
+    const esperado = { nome: "name", email: "email", telefone: "tel", cep: "postal-code" };
+    const errados = Object.entries(esperado)
+      .filter(([nome, token]) => !tokensDoAutocomplete(campo(nome)).includes(token))
+      .map(([nome]) => `${nome} (autocomplete="${campo(nome)?.getAttribute("autocomplete") ?? ""}")`);
+    expect(errados, "campos sem o autocomplete certo (veja a lista da MDN no README)").toEqual([]);
   });
 
   it("aceitar os termos é obrigatório", () => {

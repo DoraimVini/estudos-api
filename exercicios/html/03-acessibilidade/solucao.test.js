@@ -16,6 +16,7 @@ describe("html/03 · os 7 problemas de acessibilidade", () => {
     const alt = imagem("grafico-horas.png")?.getAttribute("alt") ?? "";
     expect(alt.length, `alt do gráfico: "${alt}" (curto demais para descrever um gráfico)`).toBeGreaterThanOrEqual(15);
     expect(alt.toLowerCase(), "o alt não pode ser o nome do arquivo").not.toContain(".png");
+    expect(alt, 'o leitor de tela já anuncia que é uma imagem: não comece com "imagem de" ou "foto de"').not.toMatch(/^\s*(imagem|foto)\b/i);
   });
 
   it("2. o divisor é decorativo: alt vazio, para o leitor de tela pular", () => {
@@ -26,8 +27,12 @@ describe("html/03 · os 7 problemas de acessibilidade", () => {
 
   it("3. o link da engrenagem diz para onde leva", () => {
     const link = pagina.querySelectorAll("a").find((a) => a.getAttribute("href") === "/configuracoes");
-    const nome = `${texto(link)} ${link?.querySelector("img")?.getAttribute("alt") ?? ""}`.trim();
+    const icone = link?.querySelector("img");
+    // O caminho recomendado é o alt da imagem. aria-label no link também dá nome a ele (o README explica por que evitar),
+    // mas mesmo assim a imagem precisa ter alt: sem ele, o leitor de tela pode ler o nome do arquivo.
+    const nome = `${link?.getAttribute("aria-label") ?? ""} ${texto(link)} ${icone?.getAttribute("alt") ?? ""}`.trim();
     expect(nome, "o link só tem uma imagem: o nome dele vem do alt").toMatch(/configura/i);
+    expect(!icone || icone.hasAttribute("alt"), "a imagem dentro do link continua precisando de alt").toBe(true);
   });
 
   it('4. o link do relatório não é "clique aqui"', () => {
