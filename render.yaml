@@ -1,6 +1,6 @@
 # Deploy da prévia pública somente leitura no Render (Blueprint): https://render.com/docs/blueprint-spec
 # Sem login ainda (v0.9 do ROADMAP), por isso PREVIA=1: o banco é só memória, montado dos JSON a cada início,
-# e qualquer gravação recebe 405. Veja src/previa.js e a seção "Prévia pública" do README.
+# e qualquer gravação recebe 405. Veja src/previa.ts e a seção "Prévia pública" do README.
 services:
   - type: web
     name: estudos-api-previa
