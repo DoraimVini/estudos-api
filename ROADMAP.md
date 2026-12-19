@@ -55,6 +55,9 @@ Cada versão é uma branch `feat/` com PR para `develop`. A `v1.0` vai para a `m
   sem apagar nem force push; a `main` só recebe a `develop`, conferido pelo job `origem` do CI).
 - **Exercícios de Git** (6): cada um prepara um repositório de treino em `..\treino-git\` e o teste confere o estado
   dele (staging, merge, conflito, remotos, revert/reflog, segredos). Os de HTML/CSS vêm em seguida.
+- **Prévia pública somente leitura** (`PREVIA=1`): trilha, conteúdo e enunciados no Render, sem login e sem gravação
+  (banco em memória, `405` para escrita, rotas pessoais escondidas, falha fechada em produção). É o deploy possível antes das
+  contas; o deploy completo continua na v0.10.
 
 ### v0.6 · TypeScript
 - API convertida, `strict` ligado, `tsc --noEmit` no CI. Exercícios e painel continuam em JavaScript.
