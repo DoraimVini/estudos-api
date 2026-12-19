@@ -39,7 +39,7 @@ export default {
       <h1>${t.ordem}. ${esc(t.nome)}</h1>
       <p class="sub">${md(t.descricao)}</p>
       <div class="acoes-topico">
-        <button type="button" class="primario" data-acao="cronometrar" ${dadosDoTopico(t, t.modulo_nome)}>
+        <button type="button" class="primario so-local" data-acao="cronometrar" ${dadosDoTopico(t, t.modulo_nome)}>
           ⏱ Cronometrar este tópico</button>
         ${statusDoTopico(t)}
       </div>

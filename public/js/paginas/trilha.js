@@ -9,9 +9,12 @@ function cardResumo(m) {
     <div class="card-cabecalho">
       <h3><a href="#/trilha/${m.id}">${m.id}. ${esc(m.nome)}</a></h3>
     </div>
-    <p class="meses">${meses(m)} ${chip(m.status)} ${chipAtraso(m)}</p>
-    ${barra(concluidos, total, `Progresso em ${m.nome}`)}
-    <p class="progresso-texto">${concluidos} de ${total} tópicos</p>
+    <div class="so-local">
+      <p class="meses">${meses(m)} ${chip(m.status)} ${chipAtraso(m)}</p>
+      ${barra(concluidos, total, `Progresso em ${m.nome}`)}
+      <p class="progresso-texto">${concluidos} de ${total} tópicos</p>
+    </div>
+    <p class="meses so-previa">${total} tópicos</p>
   </article>`;
 }
 
@@ -49,8 +52,8 @@ async function detalhe(id) {
     <ul class="lista">${m.exercicios.map((e) => `
       <li>
         <div>
-          <div class="titulo"><strong>${esc(e.titulo)}</strong> ${chip(e.status)}</div>
-          <p>Tópico: ${esc(e.topico_nome ?? "—")}${e.tentativas ? ` · ${e.tentativas} tentativa(s)` : ""}</p>
+          <div class="titulo"><strong>${esc(e.titulo)}</strong> <span class="so-local">${chip(e.status)}</span></div>
+          <p>Tópico: ${esc(e.topico_nome ?? "—")}<span class="so-local">${e.tentativas ? ` · ${e.tentativas} tentativa(s)` : ""}</span></p>
           <div id="enunciado-${e.id}"></div>
         </div>
         <div class="acoes">
@@ -63,7 +66,7 @@ async function detalhe(id) {
 
   return `<p><a href="#/trilha">← Trilha</a></p>
     <h1>${m.id}. ${esc(m.nome)}</h1>
-    <p class="sub">${meses(m)} ${chip(m.status)} ${chipAtraso(m)}
+    <p class="sub so-local">${meses(m)} ${chip(m.status)} ${chipAtraso(m)}
       ${m.skill_nome ? `· Habilidade: ${esc(m.skill_nome)}` : ""}</p>
     <article class="card">
       <dl class="texto-modulo">
@@ -73,8 +76,10 @@ async function detalhe(id) {
       </dl>
     </article>
     <h2>Tópicos</h2>
-    ${barra(concluidos, total, `Progresso em ${m.nome}`)}
-    <p class="progresso-texto">${concluidos} de ${total} tópicos concluídos</p>
+    <div class="so-local">
+      ${barra(concluidos, total, `Progresso em ${m.nome}`)}
+      <p class="progresso-texto">${concluidos} de ${total} tópicos concluídos</p>
+    </div>
     <ul class="lista">${topicos}</ul>
     <h2>Recursos</h2>
     <ul>${recursos}</ul>

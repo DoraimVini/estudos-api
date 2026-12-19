@@ -1,0 +1,19 @@
+# Deploy da prévia pública somente leitura no Render (Blueprint): https://render.com/docs/blueprint-spec
+# Sem login ainda (v0.9 do ROADMAP), por isso PREVIA=1: o banco é só memória, montado dos JSON a cada início,
+# e qualquer gravação recebe 405. Veja src/previa.js e a seção "Prévia pública" do README.
+services:
+  - type: web
+    name: estudos-api-previa
+    runtime: node
+    plan: free # dorme após 15 min sem acesso e leva cerca de 1 min para acordar
+    region: virginia # a região mais perto do Brasil; não dá para mudar depois de criar o serviço
+    branch: main
+    autoDeployTrigger: checksPass # só publica um commit da main depois que o CI dele passar
+    buildCommand: npm ci --omit=dev # a prévia não precisa de Vitest nem dos leitores dos exercícios
+    startCommand: npm start
+    healthCheckPath: /api/v1/status
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PREVIA
+        value: "1"
