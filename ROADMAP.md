@@ -46,6 +46,9 @@ Cada versão é uma branch `feat/` com PR para `develop`. A `v1.0` vai para a `m
   Meses 1 e 2 completos (módulos 1–4, 37 tópicos). Os outros 77 tópicos entram antes do mês em que cada módulo começa.
 
 ### v0.5.x · Base para crescer (antes de 01/11)
+- **Prévia pública somente leitura** (`PREVIA=1`): trilha, conteúdo e enunciados no Render, sem login e sem gravação
+  (banco em memória, `405` para escrita, rotas pessoais escondidas, falha fechada em produção). É o deploy possível antes das
+  contas; o deploy completo continua na v0.10.
 - **Ids estáveis** (migração 006): módulos e tópicos ganham `slug` no `trilha.json`. O progresso, as sessões, os exercícios e os arquivos de conteúdo seguem o slug, então dá para reordenar ou mover tópicos sem trocar o progresso de lugar.
 - **Uma fonte por dado** (migração 007): o `seed.json` vira `habilidades.json` e `cursos.json`, com `slug` e sincronizados
   como a trilha (a definição vem do arquivo; autoavaliação, status e prioridade ficam no banco). A data de início vai para o `trilha.json`.
@@ -55,9 +58,6 @@ Cada versão é uma branch `feat/` com PR para `develop`. A `v1.0` vai para a `m
   sem apagar nem force push; a `main` só recebe a `develop`, conferido pelo job `origem` do CI).
 - **Exercícios de Git** (6): cada um prepara um repositório de treino em `..\treino-git\` e o teste confere o estado
   dele (staging, merge, conflito, remotos, revert/reflog, segredos). Os de HTML/CSS vêm em seguida.
-- **Prévia pública somente leitura** (`PREVIA=1`): trilha, conteúdo e enunciados no Render, sem login e sem gravação
-  (banco em memória, `405` para escrita, rotas pessoais escondidas, falha fechada em produção). É o deploy possível antes das
-  contas; o deploy completo continua na v0.10.
 
 ### v0.6 · TypeScript
 - API convertida, `strict` ligado, `tsc --noEmit` no CI. Exercícios e painel continuam em JavaScript.
