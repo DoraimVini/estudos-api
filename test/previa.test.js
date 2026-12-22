@@ -24,6 +24,17 @@ describe("prévia pública: configuração", () => {
     expect(configDoAmbiente({ PREVIA: "true" }).previa).toBe(false); // só "1" liga, para não ligar por engano
   });
 
+  it("na Vercel (VERCEL=1), é sempre a prévia, mesmo sem PREVIA configurado no projeto", () => {
+    expect(configDoAmbiente({ VERCEL: "1", NODE_ENV: "production" })).toEqual({ previa: true, dbPath: ":memory:" });
+  });
+
+  it("o vercel.json copia o marked para public/ e inclui na função os arquivos lidos do disco", () => {
+    const config = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+    expect(config.buildCommand).toBe("node src/scripts/copiar-vendor.ts");
+    const incluidos = config.functions["index.ts"].includeFiles;
+    for (const pasta of ["conteudo/**", "exercicios/**", "src/db/**"]) expect(incluidos).toContain(pasta);
+  });
+
   it("em produção, sem PREVIA=1, a API se recusa a subir (falha fechada)", () => {
     expect(() => configDoAmbiente({ NODE_ENV: "production" })).toThrow(/PREVIA=1/);
     expect(configDoAmbiente({ NODE_ENV: "production", PREVIA: "1" }).previa).toBe(true);

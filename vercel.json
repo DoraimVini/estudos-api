@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node src/scripts/copiar-vendor.ts",
+  "regions": ["gru1"],
+  "functions": {
+    "index.ts": {
+      "includeFiles": "{conteudo/**,exercicios/**,src/db/**}"
+    }
+  }
+}

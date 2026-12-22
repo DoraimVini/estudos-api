@@ -6,3 +6,8 @@ coverage/
 # A planilha do plano tem dados pessoais: nunca entra no repositório.
 *.xlsx
 ~$*
+# Cópia do marked gerada no build da Vercel (src/scripts/copiar-vendor.ts).
+public/vendor/
+# Configuração local da CLI da Vercel.
+.vercel/
+.vercel
