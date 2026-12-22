@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import request from "supertest";
-import { createApp } from "../src/app.js";
-import { openDatabase } from "../src/db/database.js";
+import { createApp } from "../src/app.ts";
+import { openDatabase } from "../src/db/database.ts";
 
 const app = createApp(openDatabase(":memory:"));
 const PUBLICO = new URL("../public/", import.meta.url);
@@ -36,6 +36,29 @@ describe("painel web (public/)", () => {
         expect(res.status, `${arquivo} importa ${caminho}`).toBe(200);
       }
     }
+  });
+
+  it("tema: o script entra no <head> antes do CSS, sem defer, e o botão existe", async () => {
+    const html = (await request(app).get("/")).text;
+    const head = html.split("</head>")[0];
+    // Sem defer/module: o tema salvo precisa ser aplicado antes de a página ser desenhada.
+    expect(head).toMatch(/<script src="js\/tema\.js"><\/script>\s*<link rel="stylesheet" href="styles\.css">/);
+    expect(html).toContain('<button type="button" id="tema"');
+    expect((await request(app).get("/js/tema.js")).status).toBe(200);
+  });
+
+  it("toda cor do tema tem versão clara e escura (light-dark)", () => {
+    const css = readFileSync(new URL("styles.css", PUBLICO), "utf8");
+    const raiz = css.match(/:root \{([\s\S]*?)\n\}/)[1];
+    const tokens = [...raiz.matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm)];
+    const semEscuro = tokens
+      .filter(([, nome]) => nome !== "--raio") // única medida que não é cor
+      .filter(([, , valor]) => !valor.includes("light-dark("))
+      .map(([, nome]) => nome);
+    expect(tokens.length).toBeGreaterThan(10);
+    expect(semEscuro).toEqual([]);
+    expect(css).toContain(':root[data-tema="claro"] { color-scheme: light; }');
+    expect(css).toContain(':root[data-tema="escuro"] { color-scheme: dark; }');
   });
 
   it("a API continua respondendo JSON, inclusive no 404", async () => {

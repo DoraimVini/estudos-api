@@ -13,7 +13,7 @@ export const dadosDoTopico = (topico, nomeDoModulo) => `data-topico="${topico.id
 export function statusDoTopico(topico) {
   const botoes = STATUS_TOPICO.map((s) => `<button type="button" data-acao="status-topico"
     data-topico="${topico.id}" data-novo="${esc(s)}" aria-pressed="${s === topico.status}">${esc(s)}</button>`).join("");
-  return `<div class="segmentado" role="group" aria-label="Status de ${esc(topico.nome)}">${botoes}</div>`;
+  return `<div class="segmentado so-local" role="group" aria-label="Status de ${esc(topico.nome)}">${botoes}</div>`;
 }
 
 /** Nas listas: "Estudar" abre a página do tópico; ao lado, o status. */

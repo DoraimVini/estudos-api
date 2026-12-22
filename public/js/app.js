@@ -2,6 +2,7 @@
 import { avisar, esc } from "./ui.js";
 import { iniciarPomodoro } from "./pomodoro.js";
 import { acoesComuns } from "./acoes-comuns.js";
+import { carregarModo, modo } from "./modo.js";
 import agora from "./paginas/agora.js";
 import trilha from "./paginas/trilha.js";
 import progresso from "./paginas/progresso.js";
@@ -9,15 +10,18 @@ import habilidades from "./paginas/habilidades.js";
 import topico from "./paginas/topico.js";
 
 const PAGINAS = { agora, trilha, progresso, habilidades, topico };
+// Na prévia pública, só as páginas de leitura (as outras dependem do plano pessoal).
+const PAGINAS_DA_PREVIA = ["trilha", "topico"];
 // Páginas sem aba própria no menu: qual aba fica marcada.
 const ABA_DA_PAGINA = { topico: "trilha" };
 const conteudo = document.getElementById("conteudo");
 let paginaAtual = agora;
 
-/** "#/trilha/5" -> { nome: "trilha", parametro: "5" } */
+/** "#/trilha/5" -> { nome: "trilha", parametro: "5" }. Rota desconhecida cai na página inicial do modo. */
 function lerRota() {
   const [, nome, parametro] = location.hash.split("/");
-  return { nome: PAGINAS[nome] ? nome : "agora", parametro };
+  const permitidas = modo.previa ? PAGINAS_DA_PREVIA : Object.keys(PAGINAS);
+  return permitidas.includes(nome) ? { nome, parametro } : { nome: modo.previa ? "trilha" : "agora" };
 }
 
 /** Desenha a página da rota atual. Ao navegar (e não ao recarregar dados), leva o foco para o conteúdo. */
@@ -67,6 +71,7 @@ conteudo.addEventListener("change", despachar);
 window.addEventListener("hashchange", () => mostrar({ navegando: true }));
 document.addEventListener("sessao-registrada", () => mostrar());
 
-iniciarPomodoro();
-if (!location.hash) history.replaceState(null, "", "#/agora");
+await carregarModo();
+if (!modo.previa) iniciarPomodoro();
+if (!location.hash || location.hash === "#/") history.replaceState(null, "", modo.previa ? "#/trilha" : "#/agora");
 mostrar();
