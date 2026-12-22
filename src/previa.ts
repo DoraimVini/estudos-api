@@ -17,7 +17,9 @@ export interface ConfigDoAmbiente {
  * cada início), mesmo que DB_PATH aponte para um arquivo: assim o estudos.db, com dados reais, nunca é lido nem gravado.
  */
 export function configDoAmbiente(env: Record<string, string | undefined>): ConfigDoAmbiente {
-  const previa = env.PREVIA === "1";
+  // Na Vercel (que define VERCEL=1 em todo deploy), a API é sempre a prévia: não existe deploy dela com gravação
+  // enquanto não houver login, mesmo que alguém esqueça de configurar o PREVIA no projeto.
+  const previa = env.PREVIA === "1" || env.VERCEL === "1";
   // Falha fechada: em produção, sem login, só a prévia pode subir. Esquecer o PREVIA=1 no servidor
   // publicaria uma API em que qualquer pessoa grava; melhor o deploy falhar do que isso acontecer.
   if (env.NODE_ENV === "production" && !previa) {

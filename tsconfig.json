@@ -6,6 +6,8 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "types": ["node"],
+    // Caminho explícito dos tipos: o build da Vercel compila a partir de outra pasta e não os acharia sozinho.
+    "typeRoots": ["./node_modules/@types"],
     "strict": true,
     "noEmit": true,
     // O Node apaga os tipos e roda o .ts direto; por isso os imports usam a extensão .ts...
