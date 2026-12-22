@@ -3,7 +3,7 @@
   "buildCommand": "node src/scripts/copiar-vendor.ts",
   "regions": ["gru1"],
   "functions": {
-    "src/server.ts": {
+    "index.ts": {
       "includeFiles": "{conteudo/**,exercicios/**,src/db/**}"
     }
   }
