@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estudos</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- Avisa o navegador antes do CSS chegar: evita o flash branco no tema escuro. -->
   <meta name="color-scheme" content="light dark">
   <!-- Sem defer de propósito: aplica o tema salvo antes de desenhar a página (ver js/tema.js). -->
@@ -15,20 +16,27 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo">
-    <a class="marca" href="#/agora">estudos<span>.api</span></a>
+    <a class="marca" href="#/">estudos<span>.api</span></a>
     <nav aria-label="Principal">
-      <a href="#/agora" data-rota="agora">Agora</a>
+      <a href="#/agora" class="so-local" data-rota="agora">Agora</a>
       <a href="#/trilha" data-rota="trilha">Trilha</a>
-      <a href="#/progresso" data-rota="progresso">Progresso</a>
-      <a href="#/habilidades" data-rota="habilidades">Habilidades</a>
+      <a href="#/progresso" class="so-local" data-rota="progresso">Progresso</a>
+      <a href="#/habilidades" class="so-local" data-rota="habilidades">Habilidades</a>
     </nav>
     <button type="button" id="tema" class="tema">Tema: Automático</button>
   </header>
 
+  <!-- Só aparece na prévia pública (ver js/modo.js). -->
+  <p class="faixa-previa so-previa">
+    <strong>Prévia pública, somente leitura.</strong> Aqui você conhece a trilha, lê o conteúdo e os enunciados.
+    Para registrar o seu progresso e resolver os exercícios, use o projeto no seu computador:
+    <a href="https://github.com/DoraimVini/estudos-api" target="_blank" rel="noopener noreferrer">repositório no GitHub</a>.
+  </p>
+
   <div class="layout">
     <main id="conteudo" tabindex="-1"></main>
 
-    <aside class="pomodoro" aria-labelledby="pomo-titulo">
+    <aside class="pomodoro so-local" aria-labelledby="pomo-titulo">
       <h2 id="pomo-titulo">Pomodoro</h2>
       <p class="pomo-topico" id="pomo-topico">Abra um tópico com <strong>Estudar</strong> para cronometrar.</p>
       <p class="pomo-tempo" id="pomo-tempo">25:00</p>

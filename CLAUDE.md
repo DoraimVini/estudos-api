@@ -55,6 +55,9 @@
 - Meu `estudos.db` tem dados reais: para testar no navegador, usar `DB_PATH=demo.db` em outra porta (`.claude/launch.json`).
   Se o meu `npm run dev` estiver rodando (`--watch`), ele reinicia com o código da branch e aplica migrações novas
   no `estudos.db`: avisar antes de criar migração.
+- Prévia pública (`PREVIA=1`, `src/previa.ts`, `render.yaml`): banco `:memory:`, escrita `405`, rotas pessoais `404`;
+  no painel, o que é pessoal ou grava leva a classe `so-local`. Rota nova que grave ou seja pessoal: cobrir na prévia e testar.
+  Em produção sem `PREVIA=1` a API não sobe (até existir login). Deploy automático da `main` no Render após o CI.
 - Windows: PowerShell bloqueia `npm.ps1`; uso `npm.cmd` ou o `iniciar.cmd`.
 
 ## Convenções

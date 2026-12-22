@@ -218,3 +218,14 @@ td small { display: block; color: var(--texto-suave); }
 @media (prefers-reduced-motion: no-preference) {
   .barra span { transition: width 0.3s ease; }
 }
+
+/* Prévia pública (js/modo.js): esconde o que é pessoal ou grava dados, e mostra a faixa de aviso. */
+.so-previa { display: none; }
+.previa .so-previa { display: block; }
+.previa .so-local { display: none !important; }
+.previa .layout { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.faixa-previa {
+  max-width: 900px; margin: 1rem auto 0; padding: 0.75rem 1rem;
+  border-left: 4px solid var(--alerta); background: var(--superficie);
+}
+@media (max-width: 860px) { .faixa-previa { margin: 1rem 1rem 0; } }

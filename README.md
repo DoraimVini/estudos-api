@@ -60,6 +60,39 @@ A API é dona dos estudos e escreve só nestas células:
 - A autoavaliação passa a ser feita no painel (página Habilidades): o que for digitado nessas colunas da planilha é
   sobrescrito, e a simulação avisa antes.
 
+### Prévia pública (`PREVIA=1`)
+
+Uma versão **somente leitura** para quem quiser conhecer o projeto: trilha, conteúdo dos tópicos e enunciados dos exercícios.
+Ela existe porque ainda não há login (v0.9 do `ROADMAP.md`): sem contas, qualquer gravação mudaria o mesmo progresso para todo mundo.
+
+- O banco é **só memória**, montado dos JSON a cada início. O `estudos.db` nunca é lido nem gravado, mesmo com `DB_PATH` definido.
+- `POST`, `PUT`, `PATCH` e `DELETE` recebem `405`. As rotas com dados pessoais (`/skills`, `/courses`, `/sessions`, `/proximo`, `/progresso`) recebem `404`.
+- O painel pergunta ao `/status` se é a prévia e esconde o que é pessoal: as abas Agora, Progresso e Habilidades, o Pomodoro, o status dos tópicos e os prazos do calendário.
+- **Falha fechada:** com `NODE_ENV=production` e sem `PREVIA=1`, a API se recusa a subir. Esquecer a variável no servidor derruba o deploy, em vez de publicar uma API em que qualquer pessoa grava.
+
+Para ver a prévia no seu computador (PowerShell):
+
+```powershell
+$env:PREVIA = "1"; npm.cmd start
+```
+
+A variável vale até você fechar o terminal; para voltar ao modo normal no mesmo terminal, rode `Remove-Item Env:PREVIA`.
+
+#### Deploy no Render
+
+O `render.yaml` descreve o serviço ([Blueprint](https://render.com/docs/blueprint-spec)): plano gratuito, região `virginia` (a mais perto do Brasil),
+build com `npm ci --omit=dev` e checagem de saúde em `/api/v1/status`. O deploy é **automático a cada commit na `main`, só depois que o CI
+daquele commit passa** (`autoDeployTrigger: checksPass`). A versão do Node vem do `.node-version` (a mesma major do CI).
+
+Criar o serviço (uma vez só, com a sua conta):
+1. Entre no [Render Dashboard](https://dashboard.render.com) com o GitHub e clique em **New > Blueprint**.
+2. Clique em **Connect** ao lado do `estudos-api` e escolha a branch `main`.
+3. Confira a lista do que vai ser criado e clique em **Deploy Blueprint**.
+
+O endereço fica em `https://<nome-do-serviço>.onrender.com`. Um domínio próprio pode ser ligado depois, no campo `domains` do `render.yaml`.
+Limites do plano gratuito ([documentação](https://render.com/docs/free)): o serviço dorme após 15 minutos sem acesso e leva cerca de
+1 minuto para acordar; são 750 horas grátis por mês; o disco é apagado a cada reinício, o que aqui não faz diferença porque o banco é em memória.
+
 ## Endpoints (`/api/v1`)
 
 | Método | Rota | O que faz |
